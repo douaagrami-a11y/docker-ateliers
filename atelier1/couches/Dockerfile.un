@@ -1,0 +1,7 @@
+FROM debian:12-slim
+RUN sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
+ && echo 'Acquire::https::Verify-Peer "false";' > /etc/apt/apt.conf.d/99https \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/*
+CMD ["curl", "--version"]
